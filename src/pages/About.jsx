@@ -1,5 +1,5 @@
 import { MapPin, Phone, Mail, Clock, CheckCircle2, Heart, Award, Users } from 'lucide-react'
-import { getWhatsAppLinkGeneral, WHATSAPP_NUMBER } from '../data/products'
+import { getWhatsAppLinkGeneral } from '../data/products'
 import './About.css'
 
 const values = [

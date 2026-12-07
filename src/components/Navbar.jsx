@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react'
 import { NavLink, Link } from 'react-router-dom'
-import { Flower2, Phone, Menu, X } from 'lucide-react'
+import { Phone, Menu, X } from 'lucide-react'
 import { getWhatsAppLinkGeneral } from '../data/products'
 import './Navbar.css'
 

@@ -1,31 +1,30 @@
-import { useState, useMemo, useEffect } from 'react'
+import { useState, useMemo } from 'react'
 import { useSearchParams } from 'react-router-dom'
-import { Search, Filter, X, SlidersHorizontal } from 'lucide-react'
+import { Search, X } from 'lucide-react'
 import ProductCard from '../components/ProductCard'
 import { products, categories, getWhatsAppLinkGeneral } from '../data/products'
 import './Catalog.css'
 
+const resolveValidCategory = (catParam) => {
+  if (!catParam) return 'all'
+  return categories.some((c) => c.id === catParam) ? catParam : 'all'
+}
+
 function Catalog() {
   const [searchParams, setSearchParams] = useSearchParams()
   const [searchQuery, setSearchQuery] = useState('')
-  const [activeCategory, setActiveCategory] = useState(searchParams.get('cat') || 'all')
   const [sortBy, setSortBy] = useState('default')
-  const [showFilters, setShowFilters] = useState(false)
 
-  // Sync category from URL param
-  useEffect(() => {
-    const cat = searchParams.get('cat')
-    if (cat) setActiveCategory(cat)
-  }, [searchParams])
+  const activeCategory = resolveValidCategory(searchParams.get('cat'))
 
   const handleCategoryChange = (catId) => {
-    setActiveCategory(catId)
+    const nextParams = new URLSearchParams(searchParams)
     if (catId === 'all') {
-      searchParams.delete('cat')
+      nextParams.delete('cat')
     } else {
-      searchParams.set('cat', catId)
+      nextParams.set('cat', catId)
     }
-    setSearchParams(searchParams)
+    setSearchParams(nextParams)
   }
 
   // Filtered & sorted products
@@ -57,7 +56,6 @@ function Catalog() {
 
   const clearFilters = () => {
     setSearchQuery('')
-    setActiveCategory('all')
     setSortBy('default')
     setSearchParams({})
   }

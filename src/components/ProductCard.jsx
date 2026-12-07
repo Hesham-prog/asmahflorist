@@ -1,5 +1,6 @@
-import { useState, useEffect, useRef } from 'react'
-import { ShoppingBag, Tag, MessageCircle, ChevronLeft, ChevronRight, Image as ImageIcon } from 'lucide-react'
+import { useState, useEffect } from 'react'
+import { createPortal } from 'react-dom'
+import { ShoppingBag, Tag, MessageCircle, ChevronLeft, ChevronRight } from 'lucide-react'
 import { getWhatsAppLink } from '../data/products'
 import './ProductCard.css'
 
@@ -23,6 +24,7 @@ function ProductCard({ product, animDelay = 0 }) {
   const [hovered, setHovered] = useState(false)
   const [isModalOpen, setIsModalOpen] = useState(false)
   const [touchStartX, setTouchStartX] = useState(null)
+  const [modalTouchStartX, setModalTouchStartX] = useState(null)
   const [isPaused, setIsPaused] = useState(false)
 
   const badge = badgeColorMap[product.badgeColor] || null
@@ -39,7 +41,7 @@ function ProductCard({ product, animDelay = 0 }) {
     return () => clearInterval(interval)
   }, [hasMultipleImages, isPaused, hovered, isModalOpen, images.length])
 
-  // Lock body scroll and listen for Escape key when modal is open
+  // Lock body scroll and listen for Escape and Arrow keys when modal is open
   useEffect(() => {
     if (!isModalOpen) return
 
@@ -49,6 +51,10 @@ function ProductCard({ product, animDelay = 0 }) {
     const handleKeyDown = (e) => {
       if (e.key === 'Escape') {
         setIsModalOpen(false)
+      } else if (hasMultipleImages && e.key === 'ArrowLeft') {
+        setModalIdx((prev) => (prev - 1 + images.length) % images.length)
+      } else if (hasMultipleImages && e.key === 'ArrowRight') {
+        setModalIdx((prev) => (prev + 1) % images.length)
       }
     }
 
@@ -57,7 +63,7 @@ function ProductCard({ product, animDelay = 0 }) {
       document.body.style.overflow = originalOverflow
       window.removeEventListener('keydown', handleKeyDown)
     }
-  }, [isModalOpen])
+  }, [isModalOpen, hasMultipleImages, images.length])
 
   // Navigation handlers
   const handlePrev = (e) => {
@@ -102,6 +108,26 @@ function ProductCard({ product, animDelay = 0 }) {
     }
     setTouchStartX(null)
     setTimeout(() => setIsPaused(false), 2000)
+  }
+
+  // Touch swipe support for modal slider
+  const handleModalTouchStart = (e) => {
+    setModalTouchStartX(e.touches[0].clientX)
+  }
+
+  const handleModalTouchEnd = (e) => {
+    if (modalTouchStartX === null) return
+    const touchEndX = e.changedTouches[0].clientX
+    const diff = modalTouchStartX - touchEndX
+
+    if (Math.abs(diff) > 35 && hasMultipleImages) {
+      if (diff > 0) {
+        setModalIdx((prev) => (prev + 1) % images.length)
+      } else {
+        setModalIdx((prev) => (prev - 1 + images.length) % images.length)
+      }
+    }
+    setModalTouchStartX(null)
   }
 
   const handleCardClick = () => {
@@ -251,7 +277,7 @@ function ProductCard({ product, animDelay = 0 }) {
       </div>
 
       {/* Modal Popup Detail */}
-      {isModalOpen && (
+      {isModalOpen && createPortal(
         <div className="product-modal-backdrop" onClick={() => setIsModalOpen(false)}>
           <div className="product-modal-content" onClick={(e) => e.stopPropagation()}>
             <button
@@ -263,11 +289,16 @@ function ProductCard({ product, animDelay = 0 }) {
             </button>
 
             {/* Modal Image Container with Slider */}
-            <div className="product-modal-img-container">
+            <div
+              className="product-modal-img-container"
+              onTouchStart={handleModalTouchStart}
+              onTouchEnd={handleModalTouchEnd}
+            >
               {!imgErrors[modalIdx] && images[modalIdx] ? (
                 <img
                   src={images[modalIdx]}
                   alt={`${product.name} - ${modalIdx + 1}`}
+                  onError={() => setImgErrors((prev) => ({ ...prev, [modalIdx]: true }))}
                 />
               ) : (
                 <div className="product-img-fallback modal-fallback">
@@ -353,7 +384,8 @@ function ProductCard({ product, animDelay = 0 }) {
               </div>
             </div>
           </div>
-        </div>
+        </div>,
+        document.body
       )}
     </>
   )

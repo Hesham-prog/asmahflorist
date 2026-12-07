@@ -7,8 +7,8 @@
 :root {
   /* === PRIMARY: Sage Green (from "Papan Wedding" text in catalog) === */
   --primary:       #546b45;   /* Medium Sage Green */
-  --primary-light: #7c8f6f;   /* Light gray */
-  --primary-dark:  #3b4d30;   /* Dark gray */
+  --primary-light: #7c8f6f;   /* Light Sage Green */
+  --primary-dark:  #3b4d30;   /* Dark Sage Green */
 
   /* === ACCENT: Blush Pink (from logo flowers) === */
   --accent:        #d4a090;   /* Soft blush */
@@ -27,9 +27,9 @@
   --bg-glass-hover:rgba(84, 107, 69, 0.09);
 
   /* === TEXT: Sage Green tones === */
-  --text-primary:   #2c3328;  /* Very dark charcoal */
-  --text-secondary: #546b45;  /* Medium gray */
-  --text-muted:     #909090;  /* Light gray */
+  --text-primary:   #2c3328;  /* Very dark sage charcoal */
+  --text-secondary: #546b45;  /* Medium Sage Green */
+  --text-muted:     #596154;  /* Muted Sage Green (WCAG AA compliant) */
 
   /* === BORDERS === */
   --border-color:       rgba(84, 107, 69, 0.18);
@@ -204,7 +204,7 @@ button { cursor: pointer; font-family: var(--font-body); border: none; outline: 
   text-transform: uppercase;
 }
 
-/* Gray badge — primary brand */
+/* Sage Green badge — primary brand */
 .badge-pink,
 .badge-green {
   background: rgba(84, 107, 69, 0.1);
@@ -232,7 +232,7 @@ button { cursor: pointer; font-family: var(--font-body); border: none; outline: 
   margin: 12px auto;
 }
 
-/* Ambient orbs — very subtle gray/blush */
+/* Ambient orbs — very subtle sage green/blush */
 .orb {
   position: fixed;
   border-radius: 50%;

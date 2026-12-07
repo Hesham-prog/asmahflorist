@@ -1,4 +1,4 @@
-/* Footer.css — Gray & Cream Palette */
+/* Footer.css — Sage Green & Cream Palette */
 .footer {
   position: relative;
   background: #2c3328;   /* Dark charcoal — echoes primary dark */
@@ -65,14 +65,14 @@
 .footer-logo-tagline {
   display: block;
   font-size: 0.68rem;
-  color: #909090;
+  color: #b8c4ae;
   letter-spacing: 1px;
   margin-top: 3px;
   font-style: italic;
 }
 
 .footer-desc {
-  color: rgba(245, 240, 230, 0.5);
+  color: rgba(245, 240, 230, 0.78);
   font-size: 0.875rem;
   line-height: 1.75;
   margin-bottom: 22px;
@@ -91,7 +91,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  color: rgba(245, 240, 230, 0.5);
+  color: rgba(245, 240, 230, 0.78);
   transition: all 0.25s ease;
   text-decoration: none;
 }
@@ -136,14 +136,14 @@
 }
 
 .footer-links a {
-  color: rgba(245, 240, 230, 0.48);
+  color: rgba(245, 240, 230, 0.76);
   font-size: 0.875rem;
   transition: all 0.2s ease;
   text-decoration: none;
 }
 
 .footer-links a:hover {
-  color: #909090;
+  color: #c8d3be;
   padding-left: 6px;
 }
 
@@ -160,14 +160,14 @@
   display: flex;
   align-items: flex-start;
   gap: 10px;
-  color: rgba(245, 240, 230, 0.5);
+  color: rgba(245, 240, 230, 0.78);
   font-size: 0.875rem;
 }
 
-.footer-contact li svg { color: #909090; flex-shrink: 0; margin-top: 2px; }
+.footer-contact li svg { color: #b8c4ae; flex-shrink: 0; margin-top: 2px; }
 
 .footer-contact a {
-  color: rgba(245, 240, 230, 0.5);
+  color: rgba(245, 240, 230, 0.78);
   text-decoration: none;
   transition: all 0.2s ease;
 }
@@ -184,13 +184,13 @@
   display: inline-block;
   font-size: 0.75rem;
   font-weight: 600;
-  color: #909090;
+  color: #c8d3be;
   margin-bottom: 8px;
 }
 
 .footer-hours p {
   font-size: 0.8rem;
-  color: rgba(245, 240, 230, 0.42);
+  color: rgba(245, 240, 230, 0.75);
   line-height: 1.7;
 }
 
@@ -207,7 +207,7 @@
 
 .footer-bottom p {
   font-size: 0.825rem;
-  color: rgba(245, 240, 230, 0.32);
+  color: rgba(245, 240, 230, 0.72);
 }
 
 .made-with {

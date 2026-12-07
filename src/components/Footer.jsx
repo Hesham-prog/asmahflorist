@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
-import { Flower2, Phone, Mail, MapPin, Heart } from 'lucide-react'
-import { getWhatsAppLinkGeneral, WHATSAPP_NUMBER } from '../data/products'
+import { Flower2, Phone, Mail, MapPin } from 'lucide-react'
+import { getWhatsAppLinkGeneral } from '../data/products'
 import './Footer.css'
 
 // Instagram SVG icon (inline since lucide-react version may not have it)

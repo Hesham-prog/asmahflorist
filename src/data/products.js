@@ -3,9 +3,20 @@
 export const WHATSAPP_NUMBER = '6285285852685'
 
 // Pesan default ke WhatsApp
-export const getWhatsAppLink = (productName, price) => {
+export const getWhatsAppLink = (productName, price, options = {}) => {
+  const { deliveryDate, cardMessage } = options || {}
+  const formattedDate = typeof deliveryDate === 'string' ? deliveryDate.trim() : deliveryDate
+  const formattedCard = typeof cardMessage === 'string' ? cardMessage.trim() : cardMessage
+
+  const extraLines = [
+    formattedDate ? `Tanggal Kirim: ${formattedDate}` : null,
+    formattedCard ? `Ucapan Kartu: ${formattedCard}` : null,
+  ].filter(Boolean)
+
+  const extraSection = extraLines.length > 0 ? `\n${extraLines.join('\n')}` : ''
+
   const message = encodeURIComponent(
-    `Halo Asmah Florist! 🌸\n\nSaya tertarik dengan:\n*${productName}*\nHarga: ${price}\n\nApakah masih tersedia? Terima kasih!`
+    `Halo Asmah Florist! 🌸\n\nSaya tertarik dengan:\n*${productName}*\nHarga: ${price}${extraSection}\n\nApakah masih tersedia? Terima kasih!`
   )
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${message}`
 }
@@ -314,7 +325,7 @@ export const products = [
   },
   {
     id: 17,
-    name: 'Standing Flower Mawar x Hydragea',
+    name: 'Standing Flower Mawar x Hydrangea',
     category: 'standing',
     price: 'Rp 1.200.000',
     priceNum: 1200000,
