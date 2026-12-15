@@ -14,13 +14,9 @@ function App() {
     <div className="app">
       <ScrollToTop />
 
-      {/* Background orbs */}
-      <div className="orb orb-1" />
-      <div className="orb orb-2" />
-
       <Navbar />
 
-      <main className="main-content">
+      <main className="main-content editorial-shell">
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/catalog" element={<Catalog />} />

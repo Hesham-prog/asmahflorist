@@ -1,18 +1,26 @@
 import { useState, useEffect } from 'react'
 import { createPortal } from 'react-dom'
-import { ShoppingBag, Tag, MessageCircle, ChevronLeft, ChevronRight } from 'lucide-react'
+import { Flower2, MessageCircle, ChevronLeft, ChevronRight, X } from 'lucide-react'
 import { getWhatsAppLink } from '../data/products'
 import './ProductCard.css'
 
 const badgeColorMap = {
-  red: { bg: 'rgba(239,68,68,0.15)', color: '#f87171', border: 'rgba(239,68,68,0.3)' },
-  green: { bg: 'rgba(34,197,94,0.15)', color: '#4ade80', border: 'rgba(34,197,94,0.3)' },
-  purple: { bg: 'rgba(139,92,246,0.15)', color: '#a78bfa', border: 'rgba(139,92,246,0.3)' },
-  blue: { bg: 'rgba(59,130,246,0.15)', color: '#60a5fa', border: 'rgba(59,130,246,0.3)' },
-  orange: { bg: 'rgba(249,115,22,0.15)', color: '#fb923c', border: 'rgba(249,115,22,0.3)' },
+  red: { bg: '#A63A2E', color: '#FFFFFF' },
+  green: { bg: '#3B4D30', color: '#F5F0E6' },
+  purple: { bg: '#5B3E6E', color: '#FFFFFF' },
+  blue: { bg: '#2E5266', color: '#FFFFFF' },
+  orange: { bg: '#9A5B25', color: '#FFFFFF' },
 }
 
-function ProductCard({ product, animDelay = 0 }) {
+const categoryLabelMap = {
+  papan: 'Papan Bunga',
+  anggrek: 'Bunga Anggrek',
+  standing: 'Standing Flower',
+  vas: 'Bunga Vas',
+  bouquet: 'Bouquet',
+}
+
+function ProductCard({ product }) {
   // Support multiple images array or fallback to single image
   const images = (product.images && product.images.length > 0)
     ? product.images
@@ -29,6 +37,9 @@ function ProductCard({ product, animDelay = 0 }) {
 
   const badge = badgeColorMap[product.badgeColor] || null
   const hasMultipleImages = images.length > 1
+  const indexCode = `AF-${String(product.id).padStart(2, '0')}`
+  const categoryLabel = categoryLabelMap[product.category] || product.category
+  const showStartingFrom = product.category === 'bouquet' || product.category === 'vas' || product.showMulaiDari
 
   // Auto-slide effect
   useEffect(() => {
@@ -65,7 +76,6 @@ function ProductCard({ product, animDelay = 0 }) {
     }
   }, [isModalOpen, hasMultipleImages, images.length])
 
-  // Navigation handlers
   const handlePrev = (e) => {
     e.stopPropagation()
     setCurrentIdx((prev) => (prev - 1 + images.length) % images.length)
@@ -86,7 +96,6 @@ function ProductCard({ product, animDelay = 0 }) {
     setModalIdx((prev) => (prev + 1) % images.length)
   }
 
-  // Touch swipe support for smartphone
   const handleTouchStart = (e) => {
     setTouchStartX(e.touches[0].clientX)
     setIsPaused(true)
@@ -99,10 +108,8 @@ function ProductCard({ product, animDelay = 0 }) {
 
     if (Math.abs(diff) > 35 && hasMultipleImages) {
       if (diff > 0) {
-        // Swipe left -> Next
         setCurrentIdx((prev) => (prev + 1) % images.length)
       } else {
-        // Swipe right -> Prev
         setCurrentIdx((prev) => (prev - 1 + images.length) % images.length)
       }
     }
@@ -110,7 +117,6 @@ function ProductCard({ product, animDelay = 0 }) {
     setTimeout(() => setIsPaused(false), 2000)
   }
 
-  // Touch swipe support for modal slider
   const handleModalTouchStart = (e) => {
     setModalTouchStartX(e.touches[0].clientX)
   }
@@ -140,55 +146,66 @@ function ProductCard({ product, animDelay = 0 }) {
 
   return (
     <>
-      <div
+      <article
         className="product-card"
-        style={{ animationDelay: `${animDelay}ms` }}
         onMouseEnter={() => setHovered(true)}
         onMouseLeave={() => setHovered(false)}
       >
+        {/* Header Bar: Index Code + Solid High-Contrast Badge */}
+        <div className="product-card-header">
+          <span className="product-index-code">{indexCode}</span>
+          {product.badge && badge ? (
+            <span
+              className="product-status-badge"
+              style={{ backgroundColor: badge.bg, color: badge.color }}
+            >
+              {product.badge}
+            </span>
+          ) : (
+            <span className="product-slide-count">
+              {images.length > 1 ? `${currentIdx + 1}/${images.length}` : '01/01'}
+            </span>
+          )}
+        </div>
+
         {/* Image & Slider Wrapper */}
         <div
           className="product-img-wrapper"
           onClick={handleCardClick}
           onTouchStart={handleTouchStart}
           onTouchEnd={handleTouchEnd}
-          style={{ cursor: 'pointer' }}
+          role="button"
+          tabIndex={0}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault()
+              handleCardClick()
+            }
+          }}
+          aria-label={`Lihat detail ${product.name}`}
         >
-          {/* Main Image or Placeholder */}
           {!hasCurrentError && activeImage ? (
             <img
               src={activeImage}
               alt={`${product.name} - ${currentIdx + 1}`}
               className="product-img"
+              loading="lazy"
               onError={() => setImgErrors((prev) => ({ ...prev, [currentIdx]: true }))}
             />
           ) : (
             <div className="product-img-fallback">
               <div className="placeholder-content">
-                <span className="fallback-emoji">🌸</span>
+                <Flower2 size={36} strokeWidth={1.25} className="fallback-icon" />
                 <span className="placeholder-note">Foto segera tersedia</span>
               </div>
             </div>
           )}
 
-          {/* Badge */}
-          {product.badge && badge && (
-            <div
-              className="product-badge"
-              style={{
-                background: badge.bg,
-                color: badge.color,
-                border: `1px solid ${badge.border}`,
-              }}
-            >
-              {product.badge}
-            </div>
-          )}
-
-          {/* Slider Prev / Next Controls (shown if multiple images) */}
+          {/* Slider Controls */}
           {hasMultipleImages && (
             <>
               <button
+                type="button"
                 className="slider-arrow slider-arrow-prev"
                 onClick={handlePrev}
                 aria-label="Foto Sebelumnya"
@@ -196,6 +213,7 @@ function ProductCard({ product, animDelay = 0 }) {
                 <ChevronLeft size={16} />
               </button>
               <button
+                type="button"
                 className="slider-arrow slider-arrow-next"
                 onClick={handleNext}
                 aria-label="Foto Berikutnya"
@@ -203,11 +221,11 @@ function ProductCard({ product, animDelay = 0 }) {
                 <ChevronRight size={16} />
               </button>
 
-              {/* Slider Dots */}
               <div className="slider-dots" onClick={(e) => e.stopPropagation()}>
                 {images.map((_, idx) => (
                   <button
                     key={idx}
+                    type="button"
                     className={`slider-dot ${idx === currentIdx ? 'active' : ''}`}
                     onClick={(e) => {
                       e.stopPropagation()
@@ -219,73 +237,63 @@ function ProductCard({ product, animDelay = 0 }) {
               </div>
             </>
           )}
-
-          {/* Overlay on hover */}
-          <div className={`product-overlay ${hovered ? 'visible' : ''}`}>
-            <a
-              href={getWhatsAppLink(product.name, product.price)}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="overlay-wa-btn"
-              id={`product-wa-btn-${product.id}`}
-              onClick={(e) => e.stopPropagation()}
-            >
-              <MessageCircle size={18} />
-              Tanya Stok
-            </a>
-          </div>
         </div>
 
-        {/* Info */}
+        {/* Card Body */}
         <div className="product-info">
-          {/* Tags */}
-          {product.tags && product.tags.length > 0 && (
-            <div className="product-tags">
-              {product.tags.slice(0, 2).map((tag) => (
-                <span key={tag} className="product-tag">
-                  <Tag size={10} />
-                  {tag}
-                </span>
-              ))}
-            </div>
-          )}
+          <div className="product-meta-row">
+            <span className="product-cat-label">{categoryLabel}</span>
+            {hasMultipleImages && (
+              <span className="product-photo-counter">
+                {String(currentIdx + 1).padStart(2, '0')} / {String(images.length).padStart(2, '0')}
+              </span>
+            )}
+          </div>
 
           <h3 className="product-name">{product.name}</h3>
           <p className="product-desc">{product.description}</p>
 
           <div className="product-footer">
             <div className="product-price-block">
-              {/* Hanya tampilkan 'Mulai dari' jika kategori Bouquet/Vas atau produk memiliki showMulaiDari */}
-              {(product.category === 'bouquet' || product.category === 'vas' || product.showMulaiDari) && (
+              {showStartingFrom && (
                 <span className="product-price-label">Mulai dari</span>
               )}
               <span className="product-price">{product.price}</span>
             </div>
 
-            <a
-              href={getWhatsAppLink(product.name, product.price)}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="product-order-btn"
-              id={`product-order-${product.id}`}
-            >
-              <ShoppingBag size={15} />
-              Pesan
-            </a>
+            <div className="product-actions">
+              <button
+                type="button"
+                className="product-detail-btn"
+                onClick={handleCardClick}
+              >
+                DETAIL
+              </button>
+              <a
+                href={getWhatsAppLink(product.name, product.price)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="product-order-btn"
+                id={`product-order-${product.id}`}
+              >
+                PESAN
+              </a>
+            </div>
           </div>
         </div>
-      </div>
+      </article>
 
       {/* Modal Popup Detail */}
       {isModalOpen && createPortal(
         <div className="product-modal-backdrop" onClick={() => setIsModalOpen(false)}>
           <div className="product-modal-content" onClick={(e) => e.stopPropagation()}>
             <button
+              type="button"
               className="product-modal-close"
               onClick={() => setIsModalOpen(false)}
               aria-label="Tutup"
             >
-              ✕
+              <X size={18} />
             </button>
 
             {/* Modal Image Container with Slider */}
@@ -303,33 +311,35 @@ function ProductCard({ product, animDelay = 0 }) {
               ) : (
                 <div className="product-img-fallback modal-fallback">
                   <div className="placeholder-content">
-                    <span className="fallback-emoji">🌸</span>
+                    <Flower2 size={40} strokeWidth={1.25} className="fallback-icon" />
                     <span className="placeholder-note">Foto segera tersedia</span>
                   </div>
                 </div>
               )}
 
-              {/* Modal Slider Controls */}
               {hasMultipleImages && (
                 <>
                   <button
+                    type="button"
                     className="slider-arrow modal-arrow-prev"
                     onClick={handleModalPrev}
                     aria-label="Foto Sebelumnya"
                   >
-                    <ChevronLeft size={20} />
+                    <ChevronLeft size={18} />
                   </button>
                   <button
+                    type="button"
                     className="slider-arrow modal-arrow-next"
                     onClick={handleModalNext}
                     aria-label="Foto Berikutnya"
                   >
-                    <ChevronRight size={20} />
+                    <ChevronRight size={18} />
                   </button>
                   <div className="slider-dots modal-dots">
                     {images.map((_, idx) => (
                       <button
                         key={idx}
+                        type="button"
                         className={`slider-dot ${idx === modalIdx ? 'active' : ''}`}
                         onClick={() => setModalIdx(idx)}
                         aria-label={`Slide ${idx + 1}`}
@@ -341,36 +351,47 @@ function ProductCard({ product, animDelay = 0 }) {
             </div>
 
             <div className="product-modal-details">
+              <div className="modal-meta-top">
+                <span className="product-index-code">{indexCode} / {categoryLabel}</span>
+                {product.badge && badge && (
+                  <span
+                    className="product-status-badge"
+                    style={{ backgroundColor: badge.bg, color: badge.color }}
+                  >
+                    {product.badge}
+                  </span>
+                )}
+              </div>
+
               <h3>{product.name}</h3>
               <p>{product.description}</p>
-              
+
               {product.tags && product.tags.length > 0 && (
-                <div className="product-tags" style={{ marginBottom: '16px' }}>
+                <div className="product-tags">
                   {product.tags.map((tag) => (
                     <span key={tag} className="product-tag">
-                      <Tag size={10} />
                       {tag}
                     </span>
                   ))}
                 </div>
               )}
 
-              <div style={{ marginTop: 'auto' }}>
-                <div className="product-price-block" style={{ marginBottom: '12px' }}>
-                  {(product.category === 'bouquet' || product.category === 'vas' || product.showMulaiDari) && (
+              <div className="modal-bottom-block">
+                <div className="product-price-block">
+                  {showStartingFrom && (
                     <span className="product-price-label">Mulai dari</span>
                   )}
                   <span className="product-modal-price">{product.price}</span>
                 </div>
-                
+
                 <div className="modal-actions-row">
                   <a
                     href={getWhatsAppLink(product.name, product.price)}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="product-order-btn modal-order-btn"
+                    className="btn-whatsapp modal-order-btn"
                   >
-                    <MessageCircle size={18} />
+                    <MessageCircle size={16} />
                     Pesan via WhatsApp
                   </a>
                   <button

@@ -1,62 +1,61 @@
 /* ================================
    ASMAH FLORIST - Global Styles
-   Logo-Derived Palette:
-   Sage Green + Blush Pink + Cream
+   Swiss Editorial Grid System
    ================================ */
 
 :root {
-  /* === PRIMARY: Sage Green (from "Papan Wedding" text in catalog) === */
-  --primary:       #546b45;   /* Medium Sage Green */
-  --primary-light: #7c8f6f;   /* Light Sage Green */
-  --primary-dark:  #3b4d30;   /* Dark Sage Green */
+  /* === PALETTE (Swiss Editorial Grid) === */
+  --bg-main: #F5F0E6;
+  --bg-section-alt: #EDEAE2;
+  --bg-surface: #FAF7F2;
+  --bg-card: #FFFFFF;
+  --bg-card-hover: #F9F5EF;
 
-  /* === ACCENT: Blush Pink (from logo flowers) === */
-  --accent:        #d4a090;   /* Soft blush */
-  --accent-light:  #e8c4b8;   /* Pale blush */
-  --accent-dark:   #b8806e;   /* Deeper blush */
+  --primary: #546B45;
+  --primary-dark: #3B4D30;
+  --primary-light: #7C8F6F;
 
-  /* === BACKGROUNDS: Warm Cream (from logo background) === */
-  --bg-main:       #f5f0e6;   /* Warm ivory — logo bg */
-  --bg-surface:    #faf7f2;   /* Slightly lighter cream */
-  --bg-card:       #ffffff;   /* White card */
-  --bg-card-hover: #f9f5ef;   /* Warm white hover */
-  --bg-section-alt:#edeae2;   /* Deeper cream for alternating sections */
+  --accent: #D4A090;
+  --accent-dark: #B8806E;
+  --accent-light: #E8C4B8;
 
-  /* Semi-transparent overlays */
-  --bg-glass:      rgba(84, 107, 69, 0.05);
-  --bg-glass-hover:rgba(84, 107, 69, 0.09);
+  --grid-line: rgba(44, 51, 40, 0.16);
+  --grid-line-dark: rgba(245, 240, 230, 0.15);
 
-  /* === TEXT: Sage Green tones === */
-  --text-primary:   #2c3328;  /* Very dark sage charcoal */
-  --text-secondary: #546b45;  /* Medium Sage Green */
-  --text-muted:     #596154;  /* Muted Sage Green (WCAG AA compliant) */
+  --text-primary: #2C3328;
+  --text-secondary: #546B45;
+  --text-muted: #596154;
 
-  /* === BORDERS === */
-  --border-color:       rgba(84, 107, 69, 0.18);
-  --border-color-light: rgba(84, 107, 69, 0.09);
-  --border-blush:       rgba(212, 160, 144, 0.3);
+  /* === BACKWARDS-COMPATIBLE ALIASES (Tahap 2-3 pages) === */
+  --bg-glass: rgba(84, 107, 69, 0.05);
+  --bg-glass-hover: rgba(84, 107, 69, 0.09);
+  --border-color: rgba(44, 51, 40, 0.16);
+  --border-color-light: rgba(44, 51, 40, 0.12);
+  --border-blush: rgba(212, 160, 144, 0.35);
 
-  /* === SHADOWS === */
-  --shadow-card:      0 4px 24px rgba(0, 0, 0, 0.07);
-  --shadow-card-hover:0 12px 40px rgba(0, 0, 0, 0.12);
-  --shadow-green:     0 4px 20px rgba(84, 107, 69, 0.22);
+  /* === SHARP GEOMETRY & FLAT ELEVATION === */
+  --shadow-card: none;
+  --shadow-card-hover: none;
+  --shadow-green: none;
 
-  /* === RADII === */
-  --radius-sm: 8px;
-  --radius-md: 16px;
-  --radius-lg: 24px;
-  --radius-xl: 32px;
+  --radius-sm: 2px;
+  --radius-md: 2px;
+  --radius-lg: 2px;
+  --radius-xl: 2px;
 
   /* === TRANSITIONS === */
-  --transition:      all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
   --transition-fast: all 0.15s ease;
 
   /* === FONTS === */
-  --font-display: 'Playfair Display', serif;
-  --font-body:    'Inter', sans-serif;
+  --font-display: 'Instrument Serif', Georgia, serif;
+  --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
   /* === LAYOUT === */
-  --navbar-height: 70px;
+  --utility-bar-height: 36px;
+  --navbar-height: 64px;
+  --shell-max-width: 1440px;
 }
 
 /* ================================
@@ -68,7 +67,9 @@
   padding: 0;
 }
 
-html { scroll-behavior: smooth; }
+html {
+  scroll-behavior: smooth;
+}
 
 body {
   font-family: var(--font-body);
@@ -77,28 +78,58 @@ body {
   line-height: 1.6;
   overflow-x: hidden;
   min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
 }
 
 /* Scrollbar */
 ::-webkit-scrollbar { width: 6px; }
 ::-webkit-scrollbar-track { background: var(--bg-surface); }
-::-webkit-scrollbar-thumb { background: var(--primary-light); border-radius: 3px; }
+::-webkit-scrollbar-thumb { background: var(--primary-light); border-radius: 0; }
 ::-webkit-scrollbar-thumb:hover { background: var(--primary); }
 
 /* Typography */
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-display);
-  line-height: 1.2;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
   color: var(--text-primary);
 }
 
-a { text-decoration: none; color: inherit; }
-img { max-width: 100%; height: auto; display: block; }
-button { cursor: pointer; font-family: var(--font-body); border: none; outline: none; }
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+button {
+  cursor: pointer;
+  font-family: var(--font-body);
+  border: none;
+  outline: none;
+}
 
 /* ================================
-   Utility Classes
+   Swiss Editorial Shell & Helpers
    ================================ */
+.editorial-shell {
+  width: 100%;
+  max-width: var(--shell-max-width);
+  margin: 0 auto;
+  border-left: 1px solid var(--grid-line);
+  border-right: 1px solid var(--grid-line);
+}
+
+.font-mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
 .container {
   max-width: 1200px;
   margin: 0 auto;
@@ -106,11 +137,13 @@ button { cursor: pointer; font-family: var(--font-body); border: none; outline: 
 }
 
 .section-title {
-  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  font-size: clamp(1.9rem, 4vw, 3rem);
   font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: -0.02em;
   color: var(--text-primary);
   margin-bottom: 10px;
-  line-height: 1.15;
+  line-height: 1.12;
 }
 
 .section-subtitle {
@@ -120,149 +153,122 @@ button { cursor: pointer; font-family: var(--font-body); border: none; outline: 
   line-height: 1.7;
 }
 
-/* Buttons */
+/* Buttons (Sharp Swiss Geometry) */
 .btn-primary {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 8px;
-  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-  color: white;
+  background: linear-gradient(135deg, #546B45 0%, #3B4D30 100%);
+  color: #F5F0E6;
   padding: 13px 28px;
-  border-radius: 50px;
+  border-radius: 0px;
   font-weight: 600;
-  font-size: 0.95rem;
+  font-size: 0.9rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
   transition: var(--transition);
-  box-shadow: var(--shadow-green);
-  border: none;
+  border: 1px solid var(--primary-dark);
   cursor: pointer;
-  letter-spacing: 0.2px;
 }
 .btn-primary:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 28px rgba(84, 107, 69, 0.36);
-  background: linear-gradient(135deg, var(--primary-light), var(--primary));
+  background: #2C3328;
+  border-color: #2C3328;
+  color: #F5F0E6;
 }
 
 .btn-secondary {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 8px;
   background: transparent;
-  color: var(--primary);
+  color: var(--text-primary);
   padding: 12px 28px;
-  border-radius: 50px;
+  border-radius: 0px;
   font-weight: 600;
-  font-size: 0.95rem;
+  font-size: 0.9rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
   transition: var(--transition);
-  border: 2px solid var(--primary);
+  border: 1px solid var(--grid-line);
   cursor: pointer;
 }
 .btn-secondary:hover {
-  background: var(--primary);
-  color: white;
-  transform: translateY(-2px);
+  background: #2C3328;
+  border-color: #2C3328;
+  color: #F5F0E6;
 }
 
 .btn-whatsapp {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 8px;
-  background: linear-gradient(135deg, #25d366, #128c7e);
-  color: white;
+  background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+  color: #FFFFFF;
   padding: 13px 24px;
-  border-radius: 50px;
+  border-radius: 0px;
   font-weight: 600;
   font-size: 0.9rem;
+  letter-spacing: 0.03em;
   transition: var(--transition);
-  box-shadow: 0 4px 16px rgba(37, 211, 102, 0.28);
-  border: none;
+  border: 1px solid #128C7E;
   cursor: pointer;
 }
 .btn-whatsapp:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 24px rgba(37, 211, 102, 0.45);
+  filter: brightness(1.05);
 }
 
-/* Glass Card */
+/* Glass Card (Sharp fallback for Tahap 2-3 pages) */
 .glass-card {
-  background: rgba(255, 255, 255, 0.72);
-  border: 1px solid var(--border-color-light);
-  border-radius: var(--radius-lg);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  box-shadow: var(--shadow-card);
+  background: var(--bg-card);
+  border: 1px solid var(--grid-line);
+  border-radius: 0px;
 }
 
 /* Badges */
 .badge {
   display: inline-block;
-  padding: 5px 16px;
-  border-radius: 50px;
+  padding: 5px 14px;
+  border-radius: 0px;
+  font-family: var(--font-mono);
   font-size: 0.7rem;
-  font-weight: 700;
-  letter-spacing: 1.2px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
-/* Sage Green badge — primary brand */
 .badge-pink,
 .badge-green {
   background: rgba(84, 107, 69, 0.1);
   color: var(--primary-dark);
-  border: 1px solid rgba(84, 107, 69, 0.2);
+  border: 1px solid var(--grid-line);
 }
 
-/* Blush badge — for soft accents */
 .badge-blush {
-  background: rgba(212, 160, 144, 0.12);
+  background: rgba(212, 160, 144, 0.15);
   color: var(--accent-dark);
   border: 1px solid var(--border-blush);
 }
 
 /* Page Layout */
 .page-wrapper { min-height: 100vh; }
-.page-wrapper-offset { padding-top: 70px; }
+.page-wrapper-offset { padding-top: 0; }
 
 /* Thin decorative line */
 .divider-sage {
   width: 50px;
-  height: 2px;
-  background: linear-gradient(90deg, var(--accent), var(--primary-light));
-  border-radius: 2px;
+  height: 1px;
+  background: var(--primary);
   margin: 12px auto;
-}
-
-/* Ambient orbs — very subtle sage green/blush */
-.orb {
-  position: fixed;
-  border-radius: 50%;
-  filter: blur(100px);
-  opacity: 0.05;
-  pointer-events: none;
-  z-index: 0;
-}
-.orb-1 {
-  width: 700px; height: 700px;
-  background: radial-gradient(circle, #546b45 0%, transparent 70%);
-  top: -280px; right: -200px;
-  animation: float-orb 10s ease-in-out infinite alternate;
-}
-.orb-2 {
-  width: 600px; height: 600px;
-  background: radial-gradient(circle, var(--accent) 0%, transparent 70%);
-  bottom: -200px; left: -200px;
-  animation: float-orb 13s ease-in-out infinite alternate-reverse;
-}
-@keyframes float-orb {
-  from { transform: translate(0,0) scale(1); }
-  to   { transform: translate(18px,18px) scale(1.07); }
 }
 
 /* ================================
    Animations
    ================================ */
 @keyframes fadeInUp {
-  from { opacity: 0; transform: translateY(26px); }
+  from { opacity: 0; transform: translateY(20px); }
   to   { opacity: 1; transform: translateY(0); }
 }
 @keyframes fadeIn {
@@ -274,12 +280,12 @@ button { cursor: pointer; font-family: var(--font-body); border: none; outline: 
   50%       { transform: translateY(-10px); }
 }
 @keyframes pulse-glow {
-  0%, 100% { box-shadow: 0 0 14px rgba(84, 107, 69, 0.22); }
-  50%       { box-shadow: 0 0 28px rgba(84, 107, 69, 0.45); }
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.55; }
 }
 
 .animate-fade-up {
-  animation: fadeInUp 0.6s ease-out forwards;
+  animation: fadeInUp 0.5s ease-out forwards;
 }
 
 /* Responsive */

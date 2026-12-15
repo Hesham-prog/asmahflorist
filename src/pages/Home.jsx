@@ -1,31 +1,56 @@
-import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowRight, Star, ChevronRight } from 'lucide-react'
+import {
+  ArrowRight,
+  ArrowUpRight,
+  MessageCircle,
+  Flower2,
+  Truck,
+  Sparkles,
+  Gem,
+} from 'lucide-react'
 import ProductCard from '../components/ProductCard'
-import { products, getWhatsAppLinkGeneral } from '../data/products'
+import { categories, products, getWhatsAppLinkGeneral } from '../data/products'
 import './Home.css'
 
-// Tampilkan hanya 6 produk unggulan di halaman utama
+// Tampilkan 6 produk unggulan di halaman utama
 const featuredProducts = products.slice(0, 6)
+
+// 5 kategori asli beserta jumlah produk & foto asli per kategori
+const categoryIndex = categories
+  .filter((cat) => cat.id !== 'all')
+  .map((cat, idx) => {
+    const items = products.filter((p) => p.category === cat.id)
+    return {
+      num: String(idx + 1).padStart(2, '0'),
+      id: cat.id,
+      label: cat.label,
+      count: items.length,
+      image: items[0]?.image || '',
+    }
+  })
 
 const features = [
   {
-    icon: '🌸',
+    code: 'A.01',
+    Icon: Flower2,
     title: 'Bunga Segar Pilihan',
     desc: 'Setiap rangkaian dibuat dari bunga segar pilihan yang dipanen langsung dari kebun terbaik.',
   },
   {
-    icon: '🚚',
+    code: 'A.02',
+    Icon: Truck,
     title: 'Pengiriman Cepat',
     desc: 'Layanan pengiriman cepat ke JABODETABEK dan Bandung agar bunga tiba dalam kondisi terbaik.',
   },
   {
-    icon: '✨',
+    code: 'A.03',
+    Icon: Sparkles,
     title: 'Desain Custom',
     desc: 'Kami siap membantu membuat rangkaian bunga sesuai tema dan keinginan Anda.',
   },
   {
-    icon: '💎',
+    code: 'A.04',
+    Icon: Gem,
     title: 'Kualitas Premium',
     desc: 'Setiap produk melewati quality control ketat untuk memastikan kepuasan Anda.',
   },
@@ -33,259 +58,270 @@ const features = [
 
 const testimonials = [
   {
+    ref: 'REF. PERNIKAHAN',
+    rating: '5.0 / 5.0',
     name: 'Siti Rahayu',
     text: 'Bunga untuk pernikahan saya luar biasa indah! Timnya sangat profesional dan bunganya fresh banget.',
-    rating: 5,
-    occasion: '💍 Pernikahan',
   },
   {
+    ref: 'REF. GRAND OPENING',
+    rating: '5.0 / 5.0',
     name: 'Budi Santoso',
     text: 'Pesan papan bunga untuk grand opening, sangat bagus dan pengiriman tepat waktu. Highly recommended!',
-    rating: 5,
-    occasion: '🏪 Grand Opening',
   },
   {
+    ref: 'REF. WISUDA',
+    rating: '5.0 / 5.0',
     name: 'Dewi Lestari',
     text: 'Bouquet untuk wisuda teman saya cantik sekali, teman saya sangat senang. Terima kasih Asmah Florist!',
-    rating: 5,
-    occasion: '🎓 Wisuda',
   },
 ]
 
-function StarRating({ rating }) {
-  return (
-    <div className="stars">
-      {Array.from({ length: 5 }).map((_, i) => (
-        <Star
-          key={i}
-          size={14}
-          fill={i < rating ? '#f59e0b' : 'none'}
-          color={i < rating ? '#f59e0b' : '#4b5563'}
-        />
-      ))}
-    </div>
-  )
-}
-
-const heroImages = [
-  '/Slider-1.png'
+const tickerItems = [
+  'PERNIKAHAN',
+  'GRAND OPENING',
+  'WISUDA',
+  'DUKA CITA',
+  'KORPORAT & VIP',
+  'BUKA 24 JAM',
+  'JABODETABEK & BANDUNG',
 ]
 
 function Home() {
-  const [currentSlide, setCurrentSlide] = useState(0)
-
-  useEffect(() => {
-    if (heroImages.length <= 1) return
-
-    const timer = setInterval(() => {
-      setCurrentSlide((prev) => (prev + 1) % heroImages.length)
-    }, 4500)
-    return () => clearInterval(timer)
-  }, [])
   return (
     <div className="home-page">
-      {/* ====== HERO SECTION ====== */}
-      <section className="hero-section">
-        <div className="hero-bg">
-          {heroImages.map((img, idx) => (
-            <img 
-              key={idx}
-              src={img} 
-              alt={`Asmah Florist Hero ${idx + 1}`} 
-              className={`hero-bg-img ${idx === currentSlide ? 'active' : ''}`} 
-            />
-          ))}
-          <div className="hero-bg-overlay" />
-        </div>
+      {/* ====== ARCHITECTURAL SPLIT HERO (12 COLUMNS) ====== */}
+      <section className="hero-split">
+        {/* Left: 7 Columns */}
+        <div className="hero-left">
+          <div className="hero-meta-bar">
+            <span>INDEX 01 &mdash; JAKARTA, INDONESIA</span>
+            <span>TOKO BUNGA TERBAIK</span>
+          </div>
 
-        <div className="container hero-content">
-          <h1 className="hero-title animate-fade-up" style={{ animationDelay: '100ms' }}>
-            Flower Specialist
-          </h1>
+          <div className="hero-body">
+            <h1 className="hero-title">
+              Flower <em className="hero-title-italic">Specialist</em>
+              <span className="hero-title-dot">.</span>
+            </h1>
 
-          <p className="hero-desc animate-fade-up" style={{ animationDelay: '200ms' }}>
-            Dari bunga pernikahan hingga papan bunga grand opening — kami hadirkan
-            keindahan bunga segar berkualitas tinggi yang akan membuat momen Anda tak terlupakan.
-          </p>
+            <p className="hero-desc">
+              Dari bunga pernikahan hingga papan bunga grand opening — kami hadirkan
+              keindahan bunga segar berkualitas tinggi yang akan membuat momen Anda tak terlupakan.
+            </p>
 
-          <div className="hero-actions animate-fade-up" style={{ animationDelay: '300ms' }}>
-            <Link to="/catalog" className="btn-primary" id="hero-catalog-btn">
-              Lihat Katalog
-              <ArrowRight size={18} />
-            </Link>
-            <div className="hero-quick-actions">
+            <div className="hero-actions">
+              <Link to="/catalog" className="btn-primary hero-btn" id="hero-catalog-btn">
+                <span>LIHAT KATALOG</span>
+                <ArrowRight size={16} />
+              </Link>
               <a
                 href={getWhatsAppLinkGeneral()}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hero-quick-card"
+                className="btn-whatsapp hero-btn"
+                id="hero-whatsapp-btn"
               >
-                <div className="hero-quick-card-inner">
-                  <svg
-                    viewBox="0 0 24 24"
-                    fill="currentColor"
-                    width="22"
-                    height="22"
-                    className="hero-quick-icon hero-quick-icon-wa"
-                    aria-hidden="true"
-                  >
-                    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z" />
-                  </svg>
-                  <div className="hero-quick-text">
-                    <span className="hero-quick-label">Pesan Cepat</span>
-                    <span className="hero-quick-title">Chat WhatsApp</span>
-                  </div>
-                </div>
+                <MessageCircle size={16} />
+                <span>PESAN CEPAT WA</span>
               </a>
+            </div>
+          </div>
 
-              {/* Instagram Button */}
-              <a
-                href="https://www.instagram.com/asmahflorist/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hero-quick-card"
-              >
-                <div className="hero-quick-card-inner">
-                  <svg
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    width="22"
-                    height="22"
-                    className="hero-quick-icon hero-quick-icon-ig"
-                    aria-hidden="true"
-                  >
-                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
-                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
-                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
-                  </svg>
-                  <div className="hero-quick-text">
-                    <span className="hero-quick-label">Kunjungi Instagram Kami</span>
-                    <span className="hero-quick-title">@asmahflorist</span>
-                  </div>
-                </div>
-              </a>
+          {/* Bottom 3-Column Stats Strip */}
+          <div className="hero-stats-strip">
+            <div className="hero-stat-cell">
+              <span className="hero-stat-value">500+</span>
+              <span className="hero-stat-label">Pelanggan Puas</span>
+            </div>
+            <div className="hero-stat-cell">
+              <span className="hero-stat-value">24 Jam</span>
+              <span className="hero-stat-label">Siap Melayani</span>
+            </div>
+            <div className="hero-stat-cell">
+              <span className="hero-stat-value">100%</span>
+              <span className="hero-stat-label">Bunga Segar</span>
             </div>
           </div>
         </div>
 
-        {/* Scroll Indicator */}
-        <div className="hero-scroll">
-          <div className="scroll-dot" />
+        {/* Right: 5 Columns Full-Bleed Real Flower Photo */}
+        <div className="hero-right">
+          <div className="hero-photo-frame">
+            <img
+              src="/StandingFlowerMixAnggrek2.jpeg"
+              alt="Rangkaian Bunga Segar Asmah Florist Studio Jakarta"
+              className="hero-photo"
+            />
+          </div>
+          <div className="hero-caption-bar">
+            <span>FIG. 01 &mdash; STUDIO JAKARTA</span>
+            <span>JABODETABEK &amp; BANDUNG</span>
+          </div>
         </div>
       </section>
 
-      {/* ====== FEATURES SECTION ====== */}
-      <section className="features-section">
-        <div className="container">
-          <div className="section-header">
-            <span className="badge badge-pink">Mengapa Kami?</span>
-            <h2 className="section-title">Keunggulan Asmah Florist</h2>
-            <p className="section-subtitle">
-              Kami berkomitmen menghadirkan pengalaman berbelanja bunga terbaik untuk Anda
-            </p>
-          </div>
+      {/* ====== EDITORIAL TICKER / MARQUEE STRIP ====== */}
+      <div className="hero-ticker-bar" aria-label="Layanan dan area pengiriman Asmah Florist">
+        <div className="hero-ticker-track">
+          {[0, 1].map((dup) => (
+            <div key={dup} className="hero-ticker-group" aria-hidden={dup === 1}>
+              {tickerItems.map((item) => (
+                <span key={`${dup}-${item}`} className="hero-ticker-item">
+                  <span>{item}</span>
+                  <span className="hero-ticker-sep" aria-hidden="true">✦</span>
+                </span>
+              ))}
+            </div>
+          ))}
+        </div>
+      </div>
 
-          <div className="features-grid">
-            {features.map((feat, i) => (
-              <div
-                key={feat.title}
-                className="feature-card glass-card"
-                style={{ animationDelay: `${i * 100}ms` }}
-              >
-                <div className="feature-icon">{feat.icon}</div>
-                <h3 className="feature-title">{feat.title}</h3>
-                <p className="feature-desc">{feat.desc}</p>
+      {/* ====== 01 / INDEKS KATEGORI ====== */}
+      <section className="editorial-section">
+        <div className="editorial-section-header">
+          <div>
+            <span className="section-index">01 / INDEKS KATEGORI</span>
+            <h2 className="section-heading">Kategori Rangkaian</h2>
+          </div>
+          <Link to="/catalog" className="section-header-link">
+            <span>SEMUA KOLEKSI ({products.length} ITEM)</span>
+            <ArrowUpRight size={15} />
+          </Link>
+        </div>
+
+        <div className="category-index-grid">
+          {categoryIndex.map((cat) => (
+            <Link
+              key={cat.id}
+              to={`/catalog?cat=${cat.id}`}
+              className="category-index-cell"
+            >
+              <div className="cat-cell-top">
+                <span className="cat-cell-num">{cat.num}</span>
+                <span className="cat-cell-count">{cat.count} ITEM</span>
               </div>
-            ))}
-          </div>
+
+              <div className="cat-cell-photo-wrap">
+                <img
+                  src={cat.image}
+                  alt={cat.label}
+                  className="cat-cell-photo"
+                  loading="lazy"
+                />
+              </div>
+
+              <div className="cat-cell-bottom">
+                <span className="cat-cell-name">{cat.label}</span>
+                <ArrowUpRight size={16} className="cat-cell-arrow" />
+              </div>
+            </Link>
+          ))}
         </div>
       </section>
 
-      {/* ====== FEATURED PRODUCTS ====== */}
-      <section className="featured-section">
-        <div className="container">
-          <div className="section-header">
-            <span className="badge badge-pink">Produk Pilihan</span>
-            <h2 className="section-title">Koleksi Unggulan</h2>
-            <p className="section-subtitle">
+      {/* ====== 02 / KOLEKSI UNGGULAN ====== */}
+      <section className="editorial-section">
+        <div className="editorial-section-header">
+          <div>
+            <span className="section-index">02 / KOLEKSI UNGGULAN</span>
+            <h2 className="section-heading">Koleksi Unggulan</h2>
+            <p className="section-lead">
               Temukan rangkaian bunga terbaik kami yang paling diminati pelanggan
             </p>
           </div>
+          <Link to="/catalog" className="section-header-link" id="view-all-catalog-btn">
+            <span>LIHAT SEMUA PRODUK</span>
+            <ArrowRight size={15} />
+          </Link>
+        </div>
 
-          <div className="products-grid">
-            {featuredProducts.map((product, i) => (
-              <ProductCard key={product.id} product={product} animDelay={i * 80} />
-            ))}
-          </div>
-
-          <div className="view-all-wrapper">
-            <Link to="/catalog" className="btn-primary" id="view-all-catalog-btn">
-              Lihat Semua Produk
-              <ChevronRight size={18} />
-            </Link>
-          </div>
+        <div className="featured-products-grid">
+          {featuredProducts.map((product) => (
+            <ProductCard key={product.id} product={product} />
+          ))}
         </div>
       </section>
 
-      {/* ====== TESTIMONIALS SECTION ====== */}
-      <section className="testimonials-section">
-        <div className="container">
-          <div className="section-header">
-            <span className="badge badge-pink">Testimoni</span>
-            <h2 className="section-title">Kata Pelanggan Kami</h2>
-            <p className="section-subtitle">Kepuasan pelanggan adalah prioritas utama kami</p>
-          </div>
-
-          <div className="testimonials-grid">
-            {testimonials.map((t, i) => (
-              <div key={i} className="testimonial-card glass-card" style={{ animationDelay: `${i * 120}ms` }}>
-                <div className="testimonial-top">
-                  <StarRating rating={t.rating} />
-                  <span className="testimonial-occasion">{t.occasion}</span>
-                </div>
-                <p className="testimonial-text">"{t.text}"</p>
-                <div className="testimonial-author">
-                  <div className="author-avatar">
-                    {t.name.charAt(0)}
-                  </div>
-                  <span className="author-name">{t.name}</span>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ====== CTA SECTION ====== */}
-      <section className="cta-section">
-        <div className="container">
-          <div className="cta-card">
-            <div className="cta-glow" />
-            <div className="cta-emoji">🌸</div>
-            <h2 className="cta-title">Siap Memesan Bunga Impian Anda?</h2>
-            <p className="cta-desc">
-              Hubungi kami sekarang via WhatsApp untuk konsultasi gratis dan pemesanan langsung.
-              Tim kami siap membantu membuat momen Anda menjadi lebih istimewa!
+      {/* ====== 03 / KEUNGGULAN ASMAH FLORIST ====== */}
+      <section className="editorial-section features-sage-section">
+        <div className="editorial-section-header features-sage-header">
+          <div>
+            <span className="section-index">03 / KEUNGGULAN</span>
+            <h2 className="section-heading">Keunggulan Asmah Florist</h2>
+            <p className="section-lead">
+              Kami berkomitmen menghadirkan pengalaman berbelanja bunga terbaik untuk Anda
             </p>
-            <div className="cta-actions">
-              <a
-                href={getWhatsAppLinkGeneral()}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-whatsapp"
-                id="cta-whatsapp-btn"
-              >
-                💬 Chat WhatsApp Sekarang
-              </a>
-              <Link to="/catalog" className="btn-secondary" id="cta-catalog-btn">
-                Lihat Katalog Dulu
-              </Link>
-            </div>
           </div>
+        </div>
+
+        <div className="features-editorial-grid">
+          {features.map(({ code, Icon, title, desc }) => (
+            <div key={code} className="feature-editorial-cell">
+              <div className="feature-cell-top">
+                <span className="feature-code">{code}</span>
+                <Icon size={20} strokeWidth={1.5} className="feature-lucide-icon" />
+              </div>
+              <h3 className="feature-editorial-title">{title}</h3>
+              <p className="feature-editorial-desc">{desc}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* ====== 04 / TESTIMONI ====== */}
+      <section className="editorial-section testimonials-alt-section">
+        <div className="editorial-section-header testimonials-alt-header">
+          <div>
+            <span className="section-index">04 / TESTIMONI</span>
+            <h2 className="section-heading">Kata Pelanggan Kami</h2>
+            <p className="section-lead">Kepuasan pelanggan adalah prioritas utama kami</p>
+          </div>
+        </div>
+
+        <div className="testimonials-editorial-grid">
+          {testimonials.map((t) => (
+            <blockquote key={t.name} className="testimonial-editorial-cell">
+              <div className="testimonial-cell-header">
+                <span className="testimonial-ref">{t.ref}</span>
+                <span className="testimonial-score">{t.rating}</span>
+              </div>
+              <p className="testimonial-quote">&ldquo;{t.text}&rdquo;</p>
+              <footer className="testimonial-author-row">
+                <span className="testimonial-monogram">{t.name.charAt(0)}</span>
+                <span className="testimonial-author-name">{t.name}</span>
+              </footer>
+            </blockquote>
+          ))}
+        </div>
+      </section>
+
+      {/* ====== SPLIT CTA BAND (#2C3328) ====== */}
+      <section className="cta-split-band">
+        <div className="cta-split-left">
+          <span className="cta-index">05 / KONSULTASI &amp; PEMESANAN</span>
+          <h2 className="cta-split-title">Siap Memesan Bunga Impian Anda?</h2>
+          <p className="cta-split-desc">
+            Hubungi kami sekarang via WhatsApp untuk konsultasi gratis dan pemesanan langsung.
+            Tim kami siap membantu membuat momen Anda menjadi lebih istimewa!
+          </p>
+        </div>
+
+        <div className="cta-split-right">
+          <a
+            href={getWhatsAppLinkGeneral()}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn-whatsapp cta-band-btn"
+            id="cta-whatsapp-btn"
+          >
+            <MessageCircle size={16} />
+            <span>CHAT WHATSAPP SEKARANG</span>
+          </a>
+          <Link to="/catalog" className="cta-band-secondary-btn" id="cta-catalog-btn">
+            <span>LIHAT KATALOG DULU</span>
+            <ArrowRight size={16} />
+          </Link>
         </div>
       </section>
     </div>
